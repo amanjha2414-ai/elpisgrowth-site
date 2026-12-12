@@ -1,124 +1,66 @@
-/* Elpis Growth — interactions */
+/* Elpis Growth: interactions, ported from design/redesign-06.html.
+   html[data-motion-ready] is set by the inline head script (so hidden-until-revealed content never flashes). */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hasIO = 'IntersectionObserver' in window;
-  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
   var each = function (sel, fn) { document.querySelectorAll(sel).forEach(fn); };
 
-  /* ---------- Nav: shrink on scroll ---------- */
-  var navWrap = $('nav');
-  var onScroll = function () { navWrap.classList.toggle('is-scrolled', window.scrollY > 24); };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
   /* ---------- Mobile menu ---------- */
-  var toggle = document.querySelector('.nav-toggle');
-  var links = $('nav-links');
+  var menuButton = document.getElementById('menuToggle'), navLinks = document.getElementById('navLinks');
   var setMenu = function (open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    links.classList.toggle('is-open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    navLinks.classList.toggle('open', open);
   };
-  toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
-  links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && links.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
-  });
-  document.addEventListener('click', function (e) {
-    if (links.classList.contains('is-open') && !e.target.closest('.nav')) setMenu(false);
-  });
-
-  /* ---------- Reveal on scroll (staggered; hero items in sequence on load) ---------- */
-  each('[data-stagger]', function (group) {
-    group.querySelectorAll('[data-reveal]').forEach(function (el, i) { el.style.setProperty('--delay', (i * 0.09).toFixed(2) + 's'); });
-  });
-  each('.hero [data-reveal]', function (el, i) { el.style.setProperty('--delay', (0.1 + i * 0.12).toFixed(2) + 's'); });
-
-  if (reduceMotion || !hasIO) {
-    each('[data-reveal]', function (el) { el.classList.add('is-in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
-    each('[data-reveal]', function (el) { io.observe(el); });
+  if (menuButton && navLinks) {
+    menuButton.addEventListener('click', function () { setMenu(menuButton.getAttribute('aria-expanded') !== 'true'); });
+    navLinks.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) { setMenu(false); menuButton.focus(); }
+    });
   }
 
-  /* ---------- FAQ accordion ---------- */
-  each('.acc-btn', function (btn) {
-    btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', String(open));
-      btn.closest('.acc-item').classList.toggle('is-open', open);
+  /* ---------- FAQ ---------- */
+  each('.faq-question', function (button) {
+    button.addEventListener('click', function () {
+      var open = button.closest('.faq-item').classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
     });
   });
 
   /* ---------- Footer year ---------- */
   each('[data-year]', function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Mobile sticky CTA: visible past the hero, hidden near booking/footer ---------- */
-  var mcta = $('m-cta'), hero = document.querySelector('.hero'), book = $('book'), footer = document.querySelector('.footer');
-  if (hasIO && mcta && hero && book && footer) {
-    var pastHero = false, atEnd = new Set();
-    var updateCta = function () { mcta.classList.toggle('is-visible', pastHero && !atEnd.size); };
-    new IntersectionObserver(function (entries) {
-      pastHero = !entries[0].isIntersecting;
-      updateCta();
-    }, { threshold: 0.15 }).observe(hero);
-    var endIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { atEnd[e.isIntersecting ? 'add' : 'delete'](e.target); });
-      updateCta();
-    });
-    endIO.observe(book);
-    endIO.observe(footer);
-  }
+  /* ---------- Scroll animations: each runs once, then stops watching ---------- */
+  var targets = document.querySelectorAll('[data-reveal], [data-animate]');
+  var setCountFinal = function (el) { var c = el.querySelector('[data-count]'); if (c) c.textContent = c.dataset.count + '+'; };
+  var countUp = function (el) {
+    var c = el.querySelector('[data-count]');
+    if (!c) return;
+    var target = Number(c.dataset.count), duration = 1050, start;
+    c.textContent = '0';
+    var frame = function (now) {
+      if (start === undefined) start = now;
+      var p = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - p, 3);
+      c.textContent = String(Math.round(target * eased)) + (p === 1 ? '+' : '');
+      if (p < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
 
-  /* ---------- Calendly: load only when the booking section is near, show fallback if it fails ---------- */
-  var calWrap = $('cal-wrap'), calWidget = $('calendly'), fallback = $('cal-fallback');
-  if (!calWrap || !calWidget || !fallback) return;
-  // A present iframe is never covered: Calendly shows its own loader inside it.
-  var showFallback = function () {
-    if (calWidget.querySelector('iframe')) return;
-    fallback.hidden = false;
-    calWrap.classList.add('has-cal');
-  };
-  var watchIframe = function () {
-    var frame = calWidget.querySelector('iframe');
-    if (frame) {
-      fallback.hidden = true;
-      frame.addEventListener('load', function () { calWrap.classList.add('has-cal'); }, { once: true });
-    }
-    return !!frame;
-  };
-  var started = false;
-  var loadCalendly = function () {
-    if (started) return;
-    started = true;
-    if ('MutationObserver' in window) {
-      var mo = new MutationObserver(function () { if (watchIframe()) mo.disconnect(); });
-      mo.observe(calWidget, { childList: true, subtree: true });
-    }
-    var s = document.createElement('script');
-    s.src = 'https://assets.calendly.com/assets/external/widget.js';
-    s.async = true;
-    s.onerror = showFallback; // blocked by an extension or offline
-    document.head.appendChild(s);
-    setTimeout(showFallback, 10000);
-  };
-  if (hasIO) {
-    var calIO = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { calIO.disconnect(); loadCalendly(); }
-    }, { rootMargin: '1200px 0px' });
-    calIO.observe(calWidget);
+  if (root.dataset.motionReady === 'true') {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        el.dataset.visible = 'true';
+        observer.unobserve(el);
+        if (el.dataset.animate === 'count') countUp(el);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    targets.forEach(function (el) { observer.observe(el); });
   } else {
-    loadCalendly();
+    targets.forEach(function (el) { el.dataset.visible = 'true'; if (el.dataset.animate === 'count') setCountFinal(el); });
   }
-  // Someone heading for the booking section: start loading before they get there.
-  each('a[href="#book"]', function (a) {
-    a.addEventListener('pointerdown', loadCalendly, { once: true });
-    a.addEventListener('focus', loadCalendly, { once: true });
-  });
 })();

@@ -3,12 +3,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-JhltfGF4rNoSqbe19bF6vBwwP9ulYC9DCkm6dceN7yY=' https://assets.calendly.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src https://calendly.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tatYFFWCQU7pyx7LFxfX4LBD8KrjV3siVunPLBdRtBk='; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Disclaimer | Elpis Growth</title>
 <meta name="description" content="Elpis Growth provides marketing services only. What that means for results, financial advice and your compliance obligations.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#eeeae1">
 <link rel="canonical" href="https://elpisgrowth.com/disclaimer">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -27,78 +27,27 @@
 <meta name="twitter:description" content="Elpis Growth provides marketing services only. What that means for results, financial advice and your compliance obligations.">
 <meta name="twitter:image" content="https://elpisgrowth.com/assets/og-image.png">
 
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/oswald.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add('js');if(top!==self)document.documentElement.style.display='none';</script>
+<script>if(top!==self)document.documentElement.style.display='none';if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.dataset.motionReady='true';</script>
 </head>
-<body class="subpage">
-
+<body>
 <a class="skip" href="#main">Skip to content</a>
-
-<!-- Shared SVG definitions: metallic gradients, logo mark, textures -->
-<svg class="defs" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="g-metal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4A3508"/><stop offset=".15" stop-color="#8C6A1C"/><stop offset=".35" stop-color="#D4AF37"/><stop offset=".48" stop-color="#F8EBC4"/><stop offset=".6" stop-color="#D4AF37"/><stop offset=".82" stop-color="#8C6A1C"/><stop offset="1" stop-color="#4A3508"/>
-    </linearGradient>
-    <linearGradient id="g-soft" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8C6A1C"/><stop offset=".3" stop-color="#D4AF37"/><stop offset=".5" stop-color="#F8EBC4"/><stop offset=".72" stop-color="#D4AF37"/><stop offset="1" stop-color="#B8860B"/>
-    </linearGradient>
-    <linearGradient id="g-vert" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F8EBC4"/><stop offset=".35" stop-color="#D4AF37"/><stop offset=".75" stop-color="#B8860B"/><stop offset="1" stop-color="#8C6A1C"/>
-    </linearGradient>
-    <linearGradient id="g-horiz" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8C6A1C"/><stop offset=".3" stop-color="#D4AF37"/><stop offset=".5" stop-color="#F8EBC4"/><stop offset=".7" stop-color="#D4AF37"/><stop offset="1" stop-color="#8C6A1C"/>
-    </linearGradient>
-    <pattern id="p-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r=".9" fill="#FFFFFF" opacity=".07"/>
-    </pattern>
-    <symbol id="logo-mark" viewBox="0 0 40 40">
-      <path d="M7 16.2a11.5 11.5 0 0 1 23 0z" fill="url(#g-vert)"/>
-      <path d="M5 18.4h28.2a2.1 2.1 0 0 1 0 4.2H5z" fill="#F5F5F5"/>
-      <path d="M5 25.2h17a2.1 2.1 0 0 1 0 4.2H5z" fill="#F5F5F5"/>
-      <path d="M5 32h23.4a2.1 2.1 0 0 1 0 4.2H5z" fill="#F5F5F5"/>
-      <rect x="5" y="18.4" width="1.6" height="17.8" fill="#F5F5F5"/>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- ============ NAV ============ -->
-<header class="nav-wrap" id="nav">
-  <nav class="nav" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="Elpis Growth, home">
-      <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-      <span class="brand-word">Elpis</span><span class="brand-sub">Growth</span>
-    </a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html#system">The system</a></li>
-      <li><a href="index.html#onboarding">Onboarding</a></li>
-      <li><a href="index.html#guarantee">Guarantee</a></li>
-      <li><a href="index.html#faq">FAQ</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a class="btn btn-gold btn-sm" href="index.html#book"><span>Apply now</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
-        <span></span><span></span>
-      </button>
-    </div>
-  </nav>
-</header>
-
+<div class="nav-shell"><nav class="nav" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="Elpis Growth home"><span class="brandmark"><img src="assets/logo.svg" alt="" width="40" height="38"></span><span class="brandname">Elpis</span><span class="brandgrowth">GROWTH</span></a><div class="navlinks" id="navLinks"><a href="index.html#system">The system</a><a href="index.html#onboarding">Onboarding</a><a href="index.html#guarantee">Guarantee</a><a href="index.html#faq">FAQ</a></div><a class="button button-green" href="https://calendly.com/aman-elpisgrowth/intro-call">Apply now <span class="arrow">↗</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button></nav></div>
 <main id="main">
 
-<section class="page-hero page-hero-sm">
-  <div class="container">
+<section class="page-hero">
+  <div class="wrap">
     <p class="eyebrow" data-reveal>Legal</p>
-    <h1 class="page-title" data-reveal><span class="gold-text">Disclaimer</span></h1>
+    <h1 class="page-title" data-reveal><em>Disclaimer</em></h1>
     <p class="page-meta" data-reveal>Last updated December 7, 2026</p>
   </div>
 </section>
 
-<section class="section legal-section">
-  <div class="container">
+<section class="section">
+  <div class="wrap">
     <article class="prose">
       <p class="prose-intro">The plain-English fine print for elpisgrowth.com.</p>
       <h2>Marketing services only</h2>
@@ -109,9 +58,6 @@
 
       <h2>Your compliance obligations</h2>
       <p>You're responsible for making sure your marketing meets the rules that apply to you and your firm. That's why nothing we create goes live until your compliance team approves it.</p>
-
-      <h2>Portrayals</h2>
-      <p>Some content may feature actor portrayals.</p>
 
       <h2>Meta</h2>
       <p>This site is not part of the Facebook or Instagram website or Meta Platforms, Inc., and is not endorsed by Facebook or Instagram in any way. Facebook and Instagram are trademarks of Meta Platforms, Inc.</p>
@@ -126,43 +72,10 @@
 </section>
 
 </main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer">
-  <div class="container">
-    <div class="hairline" aria-hidden="true"></div>
-    <div class="foot-top">
-      <div class="foot-brand">
-        <a class="brand brand-lg" href="index.html" aria-label="Elpis Growth, home">
-          <svg class="brand-mark" aria-hidden="true"><use href="#logo-mark"/></svg>
-          <span class="brand-word">Elpis</span><span class="brand-sub">Growth</span>
-        </a>
-        <p class="foot-motto">Growth you can count on.</p>
-        <p class="foot-tag">We fill advisors' calendars with qualified retirees and pre-retirees. You do the advising.</p>
-      </div>
-      <nav class="foot-col foot-legal" aria-label="Legal">
-        <p class="foot-label">Legal</p>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
-        <a href="disclaimer.html">Disclaimer</a>
-      </nav>
-      <nav class="foot-col foot-more" aria-label="More">
-        <p class="foot-label">More</p>
-        <a href="referrals.html">Referrals</a>
-        <a href="mailto:hello@elpisgrowth.com">Email us</a>
-      </nav>
-    </div>
-    <div class="foot-base">
-      <p class="copyright">© <span data-year>2026</span> Elpis Growth. All rights reserved.</p>
-      <div class="fineprint">
-        <p>Elpis Growth is a marketing services company, not a registered investment adviser or broker-dealer, and does not provide investment, tax or legal advice. Results vary and are not guaranteed except as stated in your service agreement. Some content may feature actor portrayals.</p>
-        <p>This site is not part of the Facebook or Instagram website or Meta Platforms, Inc., and is not endorsed by Facebook or Instagram in any way. Facebook and Instagram are trademarks of Meta Platforms, Inc.</p>
-        <p>By booking a call, you agree to be contacted by Elpis Growth by phone, text or email about our services. Consent is not a condition of purchase, and you can opt out at any time.</p>
-      </div>
-    </div>
-  </div>
-</footer>
-
+<footer class="footer paper-texture"><div class="wrap"><div class="footer-top"><div class="footer-about"><a class="brand" href="index.html" aria-label="Elpis Growth home"><span class="brandmark"><img src="assets/logo.svg" alt="" width="40" height="38"></span><span class="brandname">Elpis</span><span class="brandgrowth">GROWTH</span></a><p><b>Growth you can count on.</b><br>We fill advisors' calendars with qualified retirees and pre-retirees. You do the advising.</p></div><div class="footer-cols"><nav class="footer-col" aria-label="Legal"><label>LEGAL</label><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="disclaimer.html">Disclaimer</a></nav><nav class="footer-col" aria-label="More"><label>MORE</label><a href="referrals.html">Referrals</a><a href="mailto:hello@elpisgrowth.com">Email us</a></nav></div></div><div class="legal" id="legal"><span class="copyright">© <span data-year>2026</span> Elpis Growth. All rights reserved.</span>
+<p>Elpis Growth is a marketing services company, not a registered investment adviser or broker-dealer, and does not provide investment, tax or legal advice. Results vary and are not guaranteed except as stated in your service agreement.</p>
+<p>This site is not part of the Facebook or Instagram website or Meta Platforms, Inc., and is not endorsed by Facebook or Instagram in any way. Facebook and Instagram are trademarks of Meta Platforms, Inc.</p>
+<p>By booking a call, you agree to be contacted by Elpis Growth by phone, text or email about our services. Consent is not a condition of purchase, and you can opt out at any time.</p></div></div></footer>
 <script src="js/main.js" defer></script>
 </body>
 </html>
