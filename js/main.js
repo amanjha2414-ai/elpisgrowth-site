@@ -35,7 +35,7 @@
   /* ---------- Run your own numbers ---------- */
   var fields = byId('calcFields');
   if (fields) {
-    var MEETINGS = 26;
+    var MEETINGS = 26, YEARS = 5;
     var rate = byId('calcRate'), worth = byId('calcWorth'), live = byId('calcLive'), timer;
     var money = function (n) { return '$' + n.toLocaleString('en-US'); };
     var fill = function (input) {
@@ -45,18 +45,19 @@
     };
     var update = function (announce) {
       var r = Number(rate.value), w = Number(worth.value);
-      var clients = Math.floor(MEETINGS * r / 10), revenue = clients * w;
+      var clients = Math.floor(MEETINGS * r / 10), year = clients * w, five = year * YEARS;
       byId('calcRateShow').textContent = r;
       byId('calcWorthShow').textContent = money(w);
       rate.setAttribute('aria-valuetext', r + ' out of 10');
       worth.setAttribute('aria-valuetext', money(w));
       byId('calcClients').textContent = clients;
-      byId('calcRevenue').textContent = money(revenue);
+      byId('calcFive').textContent = money(five);
+      byId('calcYear').textContent = money(year);
       fill(rate); fill(worth);
       if (!announce) return;
       // Wait for the slider to settle, so screen readers hear one result and not every step.
       clearTimeout(timer);
-      timer = setTimeout(function () { live.textContent = clients + ' new clients. ' + money(revenue) + ' a year in new revenue.'; }, 600);
+      timer = setTimeout(function () { live.textContent = clients + ' new clients. ' + money(five) + ' over five years, if they stay. ' + money(year) + ' a year.'; }, 600);
     };
     var onInput = function () { update(true); };
     rate.addEventListener('input', onInput);

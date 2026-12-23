@@ -198,6 +198,7 @@ h3{color:var(--forest-deep);font:500 25px/1.25 var(--serif);letter-spacing:-.012
 .calc-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 24px}
 .calc-field label{font-size:18px;font-weight:500;line-height:1.4;text-wrap:balance}
 .calc-value{min-width:2.4em;color:var(--forest);font:400 34px/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-align:right}
+#calcWorthShow{min-width:3.55em}
 .calc-field input,.calc-ends{grid-column:1/-1}
 .calc-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:16px}
 .calc-field input{--fill:30%;-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:8px 0 0;background:linear-gradient(var(--forest),var(--forest)) 0 50%/var(--fill) 3px no-repeat,linear-gradient(#34534659,#34534659) 0 50%/100% 1px no-repeat;cursor:pointer}
@@ -207,10 +208,13 @@ h3{color:var(--forest-deep);font:500 25px/1.25 var(--serif);letter-spacing:-.012
 .calc-field input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border:7px solid var(--page);border-radius:50%;background:var(--copper);box-shadow:0 0 0 1.5px var(--forest)}
 .calc-field input::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px;border:7px solid var(--page);border-radius:50%;background:var(--copper);box-shadow:0 0 0 1.5px var(--forest)}
 .calc-result{border-left:1px solid #a9664999}
-.calc-line{padding-bottom:18px;border-bottom:1px solid var(--rule);font-size:18px}
-.calc-line+.calc-line{padding-top:26px}
-.calc-line strong{display:block;color:var(--forest);font:400 clamp(52px,5.6vw,72px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.calc-note{margin-top:20px;color:var(--muted);font-size:16px}
+.calc-clients{font-size:18px}
+.calc-clients strong{margin-right:2px;color:var(--forest);font:400 34px/1.1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* The five-year number is the focus. Its size is fixed so the longest one, $3,750,000, fits on one line and nothing moves while dragging. */
+.calc-five{margin-top:20px;padding-top:30px;border-top:1px solid var(--rule);font-size:18px}
+.calc-five strong{display:block;margin-bottom:10px;color:var(--forest);font:400 clamp(56px,6.4vw,82px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-.035em;white-space:nowrap}
+.calc-year{margin-top:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc-note{margin-top:22px;padding-top:18px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
 
 /* ===== Three ways to fill a calendar ===== */
 .compare-title{margin-bottom:44px}
@@ -399,6 +403,7 @@ html[data-motion-ready="true"] .checks[data-visible="true"] svg path{stroke-dash
   .seal strong{font-size:74px}
   .terms{order:2}
   .calc-result{border-left:0;border-top:1px solid #a9664999}
+  .calc-five strong{font-size:74px}
   .faq-grid{gap:32px}
   .faq-intro{position:static}
   .keep-grid{grid-template-columns:150px minmax(0,1fr);gap:40px}
@@ -464,6 +469,8 @@ html[data-motion-ready="true"] .checks[data-visible="true"] svg path{stroke-dash
   .terms li{padding:16px 0}
   .calc-inputs,.calc-result{padding:28px 20px}
   .calc-field label{font-size:17px}
+  .calc-five{padding-top:26px}
+  .calc-five strong{font-size:clamp(44px,15.2vw,68px)}
   /* Comparison: one block for each question. Our answer first, the other two on one line each */
   .compare-title{margin-bottom:20px}
   .compare,.compare tbody,.compare tr,.compare tbody th,.compare td{display:block}
